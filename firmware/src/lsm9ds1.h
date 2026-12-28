@@ -1,10 +1,5 @@
 // Include LSM9DS1 Libraries
 
-// Settings in lsm9ds1.cpp need to be changed in LSM9DS1::init()
-// at SparkFunLSM9DS1.cpp file, since LSM9DS1::init() overrites all 
-// custom settings. Check bug report in
-// https://github.com/sparkfun/SparkFun_LSM9DS1_Arduino_Library/issues/27
-
 #ifndef LSM9DS1_H
 #define LSM9DS1_H
 
