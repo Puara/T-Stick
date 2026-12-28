@@ -1,10 +1,5 @@
 // translation file between library commands for IMU
 
-// Those settings need to be changed in LSM9DS1::init()
-// at SparkFunLSM9DS1.cpp file, since LSM9DS1::init() overrites all 
-// custom settings. Check bug report in
-// https://github.com/sparkfun/SparkFun_LSM9DS1_Arduino_Library/issues/27
-
 #include "lsm9ds1.h"
 
 // global constants for 9 DoF fusion and AHRS (Attitude and Heading Reference System)
@@ -29,105 +24,15 @@ LSM9DS1 myIMU; // initialize library class
 
         Wire.begin();
 
-        // [enabled] turns the gyro on or off.
-            myIMU.settings.gyro.enabled = true;
-        // [scale] sets the full-scale range of the gyroscope.
-        // scale can be set to either 245, 500, or 2000 dps
-            myIMU.settings.gyro.scale = 2000;
-        // [sampleRate] sets the output data rate (ODR) of the gyro
-        // sampleRate can be set between 1-6
-        // 1 = 14.9    4 = 238
-        // 2 = 59.5    5 = 476
-        // 3 = 119     6 = 952
-            myIMU.settings.gyro.sampleRate = 3; // 59.5Hz ODR
-        // [bandwidth] can set the cutoff frequency of the gyro.
-        // Allowed values: 0-3. Actual value of cutoff frequency
-        // depends on the sample rate. (Datasheet section 7.12)
-            myIMU.settings.gyro.bandwidth = 0;
-        // [lowPowerEnable] turns low-power mode on or off.
-            myIMU.settings.gyro.lowPowerEnable = false; // LP mode off
-        // [HPFEnable] enables or disables the high-pass filter
-            myIMU.settings.gyro.HPFEnable = true; // HPF disabled
-        // [HPFCutoff] sets the HPF cutoff frequency (if enabled)
-        // Allowable values are 0-9. Value depends on ODR.
-        // (Datasheet section 7.14)
-            myIMU.settings.gyro.HPFCutoff = 1; // HPF cutoff = 4Hz
-        // [flipX], [flipY], and [flipZ] are booleans that can
-        // automatically switch the positive/negative orientation
-        // of the three gyro axes.
-            myIMU.settings.gyro.flipX = false; // Don't flip X
-            myIMU.settings.gyro.flipY = false; // Don't flip Y
-            myIMU.settings.gyro.flipZ = false; // Don't flip Z
-
-        // [enabled] turns the acclerometer on or off.
-            myIMU.settings.accel.enabled = true; // Enable accelerometer
-        // [enableX], [enableY], and [enableZ] can turn on or off
-        // select axes of the acclerometer.
-            myIMU.settings.accel.enableX = true; // Enable X
-            myIMU.settings.accel.enableY = true; // Enable Y
-            myIMU.settings.accel.enableZ = true; // Enable Z
-        // [scale] sets the full-scale range of the accelerometer.
-        // accel scale can be 2, 4, 8, or 16 g's
-            myIMU.settings.accel.scale = 16;
-        // [sampleRate] sets the output data rate (ODR) of the
-        // accelerometer. ONLY APPLICABLE WHEN THE GYROSCOPE IS
-        // DISABLED! Otherwise accel sample rate = gyro sample rate.
-        // accel sample rate can be 1-6
-        // 1 = 10 Hz    4 = 238 Hz
-        // 2 = 50 Hz    5 = 476 Hz
-        // 3 = 119 Hz   6 = 952 Hz
-            myIMU.settings.accel.sampleRate = 3;
-        // [bandwidth] sets the anti-aliasing filter bandwidth.
-        // Accel cutoff frequency can be any value between -1 - 3. 
-        // -1 = bandwidth determined by sample rate
-        // 0 = 408 Hz   2 = 105 Hz
-        // 1 = 211 Hz   3 = 50 Hz
-            myIMU.settings.accel.bandwidth = 0; // BW = 408Hz
-        // [highResEnable] enables or disables high resolution 
-        // mode for the acclerometer.
-            myIMU.settings.accel.highResEnable = false; // Disable HR
-        // [highResBandwidth] sets the LP cutoff frequency of
-        // the accelerometer if it's in high-res mode.
-        // can be any value between 0-3
-        // LP cutoff is set to a factor of sample rate
-        // 0 = ODR/50    2 = ODR/9
-        // 1 = ODR/100   3 = ODR/400
-            myIMU.settings.accel.highResBandwidth = 0;  
-
-        // [enabled] turns the magnetometer on or off.
-            myIMU.settings.mag.enabled = true; // Enable magnetometer
-        // [scale] sets the full-scale range of the magnetometer
-        // mag scale can be 4, 8, 12, or 16 Gs
-            myIMU.settings.mag.scale = 16;
-        // [sampleRate] sets the output data rate (ODR) of the
-        // magnetometer.
-        // mag data rate can be 0-7:
-        // 0 = 0.625 Hz  4 = 10 Hz
-        // 1 = 1.25 Hz   5 = 20 Hz
-        // 2 = 2.5 Hz    6 = 40 Hz
-        // 3 = 5 Hz      7 = 80 Hz
-            myIMU.settings.mag.sampleRate = 5; // Set OD rate to 20Hz
-        // [tempCompensationEnable] enables or disables 
-        // temperature compensation of the magnetometer.
-            myIMU.settings.mag.tempCompensationEnable = false;
-        // [XYPerformance] sets the x and y-axis performance of the
-        // magnetometer to either:
-        // 0 = Low power mode      2 = high performance
-        // 1 = medium performance  3 = ultra-high performance
-            myIMU.settings.mag.XYPerformance = 3; // Ultra-high perform.
-        // [ZPerformance] does the same thing, but only for the z
-            myIMU.settings.mag.ZPerformance = 3; // Ultra-high perform.
-        // [lowPowerEnable] enables or disables low power mode in
-        // the magnetometer.
-            myIMU.settings.mag.lowPowerEnable = false;
-        // [operatingMode] sets the operating mode of the
-        // magnetometer. operatingMode can be 0-2:
-        // 0 = continuous conversion
-        // 1 = single-conversion
-        // 2 = power down
-            myIMU.settings.mag.operatingMode = 0; // Continuous mode
-
-        myIMU.begin();
+        // begin() resets every setting of the library to its default value (the
+        // sensors then stop at 2 g and 245 degrees per second), so the ranges are
+        // set after it. See
+        // https://github.com/sparkfun/SparkFun_LSM9DS1_Arduino_Library/issues/27
+        if (myIMU.begin() == 0) {
+            return false;
+        }
+        myIMU.setAccelScale(16);   // 2, 4, 8, or 16 g
+        myIMU.setGyroScale(2000);  // 245, 500, or 2000 degrees per second
 
         return true;
     };
